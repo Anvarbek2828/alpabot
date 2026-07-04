@@ -1,0 +1,7 @@
+﻿Area,Original,Optimized
+**HTTP Client**,New `httpx.Client()` per request,Singleton with connection pooling (`limits=Limits(max_connections=10)`)
+**File Operations**,Manual `os.listdir()` + `os.path.getsize()`,`pathlib.Path` with stat caching
+**Retry Logic**,None,"`@retry_on_error(max_retries=3, exponential_backoff)`"
+**Memory**,Loads entire files into memory,Streaming file handles with context managers
+**Instagram Delays**,Fixed `time.sleep(10)`,"Randomized `random.uniform(2, 5)` to mimic human behavior"
+**Session Cleanup**,Never cleaned,Auto-expiry after 5 minutes of inactivity
